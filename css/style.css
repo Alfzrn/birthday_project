@@ -1,0 +1,977 @@
+/* ============================================================
+   Happy Birthday, My Love 💖
+   style.css — semua styling
+   ============================================================ */
+
+/* ── CSS Variables ── */
+:root {
+  --rose: #ff6b8a;
+  --lavender: #c084fc;
+  --blush: #fbbfd0;
+  --gold: #f5c842;
+  --midnight: #0a0714;
+  --deep: #140c22;
+  --card-bg: rgba(255,255,255,0.05);
+  --glow: rgba(255,107,138,0.45);
+  --gold-glow: rgba(245,200,66,0.3);
+}
+
+/* ── Reset & Base ── */
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--midnight);
+  color: #fff;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ── Custom Cursor ── */
+#cursor {
+  position:fixed; pointer-events:none; z-index:9999;
+  font-size:20px; transform:translate(-50%,-50%);
+  transition:transform 0.1s; filter:drop-shadow(0 0 6px var(--rose));
+}
+#cursor-trail {
+  position:fixed; pointer-events:none; z-index:9998;
+  font-size:12px; transform:translate(-50%,-50%);
+  opacity:0.5; transition:all 0.15s;
+}
+
+/* ── Loading Screen ── */
+#loading {
+  position:fixed; inset:0; background:var(--midnight);
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  z-index:1000; transition:opacity 0.8s, visibility 0.8s;
+}
+#loading.hidden { opacity:0; visibility:hidden; pointer-events:none; }
+.loading-heart { font-size:60px; animation:heartbeat 1s ease-in-out infinite; }
+.loading-text {
+  font-family:'Dancing Script',cursive; font-size:1.4rem;
+  color:var(--blush); margin-top:20px; opacity:0.8;
+}
+.loading-bar {
+  width:200px; height:3px; background:rgba(255,255,255,0.1);
+  border-radius:3px; margin-top:24px; overflow:hidden;
+}
+.loading-bar-fill {
+  height:100%; background:linear-gradient(90deg,var(--rose),var(--lavender));
+  border-radius:3px; animation:load 2.5s ease forwards;
+}
+
+/* ── Scenes ── */
+.scene { display:none; min-height:100vh; position:relative; overflow:hidden; }
+.scene.active { display:flex; }
+
+/* ── Scene 1: Opening ── */
+#scene-opening {
+  flex-direction:column; align-items:center; justify-content:center; text-align:center;
+  background: radial-gradient(ellipse at 50% 0%, #2d1054 0%, #160929 40%, var(--midnight) 80%);
+}
+#stars-canvas { position:absolute; inset:0; width:100%; height:100%; }
+
+.petal {
+  position:fixed; pointer-events:none;
+  font-size:clamp(10px,2vw,18px); opacity:0;
+  animation:petal-fall var(--pd,10s) ease-in var(--pdelay,0s) infinite; z-index:1;
+}
+
+.opening-content {
+  position:relative; z-index:2;
+  display:flex; flex-direction:column;
+  align-items:center; gap:24px; padding:20px;
+}
+.opening-hero-card {
+  background: linear-gradient(145deg, rgba(255,107,138,0.12), rgba(192,132,252,0.1));
+  border: 1px solid rgba(255,107,138,0.25);
+  border-radius: 24px; padding: 32px 40px;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 0 60px rgba(255,107,138,0.15), 0 20px 60px rgba(0,0,0,0.5);
+  position: relative; overflow: hidden; max-width: 480px;
+  opacity: 0; animation: fadeUp 1s 0.5s ease forwards;
+}
+.opening-hero-card::before {
+  content:''; position:absolute; inset:-1px; border-radius:25px;
+  background:linear-gradient(135deg,rgba(255,107,138,0.4),rgba(192,132,252,0.3),rgba(245,200,66,0.2));
+  z-index:-1; mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor; mask-composite:exclude; padding:1px;
+}
+.hero-card-roses {
+  display: flex; justify-content: center; gap: 8px; margin-bottom: 16px;
+  font-size: 2rem; filter: drop-shadow(0 0 8px rgba(255,107,138,0.6));
+}
+.opening-subtitle {
+  font-family:'Playfair Display',serif; font-style:italic;
+  font-size:clamp(1rem,3vw,1.4rem); color:var(--blush);
+  letter-spacing:1px; opacity:0.9;
+}
+.opening-title {
+  font-family:'Dancing Script',cursive; font-size:clamp(2.4rem,7vw,4.5rem);
+  background:linear-gradient(135deg,#fff 0%,var(--blush) 50%,var(--lavender) 100%);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  line-height:1.2; filter:drop-shadow(0 0 30px rgba(255,107,138,0.5)); margin:8px 0;
+}
+.opening-desc {
+  font-size:clamp(0.88rem,2vw,1rem);
+  color:rgba(255,255,255,0.65); line-height:1.8; font-style:italic;
+}
+.btn-start {
+  opacity:0; animation:fadeUp 1s 1.5s ease forwards;
+  background:linear-gradient(135deg,var(--rose),var(--lavender));
+  border:none; border-radius:50px; padding:16px 44px;
+  font-family:'DM Sans',sans-serif; font-size:1.1rem; font-weight:500;
+  color:#fff; cursor:none; position:relative; overflow:hidden;
+  box-shadow:0 0 30px var(--glow),0 4px 20px rgba(0,0,0,0.3);
+  transition:transform 0.2s,box-shadow 0.2s;
+}
+.btn-start::before {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,0.2),transparent); border-radius:inherit;
+}
+.btn-start:hover { transform:scale(1.05); box-shadow:0 0 50px var(--glow); }
+.btn-start:active { transform:scale(0.97); }
+
+/* ── Music Player ── */
+#yt-player-wrap {
+  position: fixed; bottom: 80px; right: 20px; z-index: 500;
+  width: 0; height: 0; overflow: hidden; pointer-events: none;
+}
+#music-btn {
+  position:fixed; bottom:24px; right:24px; z-index:500;
+  width:48px; height:48px; background:rgba(255,255,255,0.1);
+  border:1px solid rgba(255,255,255,0.2); border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.2rem; cursor:none; transition:background 0.3s; backdrop-filter:blur(8px);
+}
+#music-btn:hover { background:rgba(255,107,138,0.3); }
+.music-label {
+  position:fixed; bottom:80px; right:24px; z-index:499;
+  background:rgba(20,10,40,0.9); border:1px solid rgba(255,107,138,0.25);
+  border-radius:12px; padding:8px 14px; font-size:0.75rem;
+  color:var(--blush); backdrop-filter:blur(10px);
+  white-space:nowrap; opacity:0; transition:opacity 0.3s; pointer-events:none;
+}
+.music-label.show { opacity:1; }
+
+/* ── Scene 2: Map ── */
+#scene-map {
+  flex-direction:column; align-items:center;
+  background:radial-gradient(ellipse at 30% 50%,#1e0a3c 0%,var(--midnight) 60%);
+  padding:40px 20px;
+}
+.map-title {
+  font-family:'Playfair Display',serif; font-size:clamp(1.6rem,4vw,2.4rem);
+  text-align:center; margin-bottom:12px;
+  background:linear-gradient(90deg,var(--blush),var(--gold),var(--lavender));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+}
+.map-sub { color:rgba(255,255,255,0.5); font-size:0.95rem; text-align:center; margin-bottom:48px; }
+.rooms-grid {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:20px; max-width:900px; width:100%;
+}
+.room-card {
+  background:var(--card-bg); border:1px solid rgba(255,255,255,0.08);
+  border-radius:20px; padding:32px 24px; text-align:center; cursor:none;
+  transition:transform 0.3s,box-shadow 0.3s,border-color 0.3s;
+  backdrop-filter:blur(12px); position:relative; overflow:hidden;
+}
+.room-card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:2px;
+  background:linear-gradient(90deg,var(--rose),var(--gold),var(--lavender));
+  opacity:0; transition:opacity 0.3s;
+}
+.room-card:hover {
+  transform:translateY(-8px); border-color:rgba(255,107,138,0.35);
+  box-shadow:0 20px 40px rgba(0,0,0,0.3),0 0 40px rgba(255,107,138,0.12);
+}
+.room-card:hover::before { opacity:1; }
+.room-icon { font-size:3rem; margin-bottom:14px; display:block; }
+.room-name { font-family:'Playfair Display',serif; font-size:1.3rem; margin-bottom:8px; }
+.room-desc { font-size:0.88rem; color:rgba(255,255,255,0.5); line-height:1.6; }
+.room-locked { position:absolute; top:12px; right:12px; font-size:1rem; opacity:0.5; }
+.room-card.locked { opacity:0.4; cursor:not-allowed; }
+.room-card.locked:hover { transform:none; }
+
+/* ── Scene 3: Memory Lane ── */
+#scene-memory {
+  flex-direction:column; align-items:center; padding:60px 20px;
+  background:radial-gradient(ellipse at 70% 30%,#2a0a3c 0%,var(--midnight) 65%);
+}
+.scene-header { text-align:center; margin-bottom:48px; }
+.scene-header h2 {
+  font-family:'Dancing Script',cursive; font-size:clamp(2rem,5vw,3rem);
+  color:var(--blush); margin-bottom:8px;
+}
+.scene-header p { color:rgba(255,255,255,0.45); font-size:0.9rem; }
+
+.memory-grid {
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  gap:24px; max-width:960px; width:100%; margin-bottom:40px;
+}
+.flip-card { perspective:1200px; height:280px; cursor:none; }
+.flip-card-inner {
+  position:relative; width:100%; height:100%;
+  transition:transform 0.8s cubic-bezier(.4,2,.6,1); transform-style:preserve-3d;
+}
+.flip-card:hover .flip-card-inner,
+.flip-card.flipped .flip-card-inner { transform:rotateY(180deg); }
+.flip-front, .flip-back {
+  position:absolute; inset:0; backface-visibility:hidden; border-radius:20px;
+}
+.flip-front {
+  overflow:hidden; border:1px solid rgba(255,255,255,0.12);
+  display:flex; flex-direction:column; align-items:center; justify-content:flex-end;
+  padding-bottom:20px;
+}
+
+/* Memory Photo/Video Wrapper */
+.memory-media-wrapper {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0a0714 0%, #1a0a2e 50%, #0d0a1a 100%);
+}
+
+.memory-media {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Video-specific styles */
+video.memory-media {
+  object-fit: contain;
+}
+
+.play-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 3rem;
+  opacity: 0.7;
+  pointer-events: none;
+  filter: drop-shadow(0 0 10px rgba(0,0,0,0.8));
+  transition: opacity 0.3s;
+}
+
+.flip-card:hover .play-icon {
+  opacity: 1;
+}
+
+.memory-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.02);
+  color: rgba(255,255,255,0.5);
+  gap: 12px;
+}
+
+.memory-placeholder span {
+  font-size: 4rem;
+  opacity: 0.6;
+}
+
+.memory-placeholder p {
+  font-size: 1rem;
+  font-family: 'Playfair Display', serif;
+  text-align: center;
+  padding: 0 20px;
+}
+
+.card-illustration { position:absolute; inset:0; }
+/* .card-front-label {
+  position:relative; z-index:2; font-family:'Playfair Display',serif;
+  font-size:0.95rem; color:#fff; background:rgba(0,0,0,0.4);
+  padding:6px 16px; border-radius:20px; backdrop-filter:blur(6px);
+} */
+
+/* Card themes */
+.card-theme-birthday .card-illustration  { background:linear-gradient(135deg,#3d0d5e,#1f0a35,#2d1054); }
+.card-theme-balloons .card-illustration  { background:linear-gradient(160deg,#0a0714,#1e0a3c,#2a1040); }
+.card-theme-gifts .card-illustration     { background:linear-gradient(145deg,#14082a,#2d1054,#1a0a2e); }
+.card-theme-confetti .card-illustration  { background:linear-gradient(135deg,#0d0a1a,#1a0a2e,#2d1054); }
+.card-theme-crown .card-illustration     { background:linear-gradient(155deg,#1a0a0a,#3d1a00,#2a1000); }
+.card-theme-wish .card-illustration      { background:linear-gradient(135deg,#0a0714,#1a103c,#0d0a1a); }
+
+.card-svg { position:absolute; inset:0; width:100%; height:100%; }
+
+.flip-back {
+  background:linear-gradient(135deg,rgba(255,107,138,0.15),rgba(192,132,252,0.15));
+  border:1px solid rgba(255,107,138,0.3); transform:rotateY(180deg);
+  padding:20px 16px; display:flex; flex-direction:column;
+  gap:8px; text-align:center; justify-content:center; backdrop-filter:blur(10px);
+  overflow-y:auto;
+}
+.flip-back .memory-title {
+  font-family:'Playfair Display',serif; font-style:italic;
+  font-size:clamp(0.9rem,2.5vw,1.05rem); color:var(--blush);
+  line-height:1.3;
+}
+.flip-back p { 
+  font-size:clamp(0.75rem,2vw,0.83rem); 
+  color:rgba(255,255,255,0.75); 
+  line-height:1.5;
+  max-height:150px;
+  overflow-y:auto;
+}
+.flip-back-icon { 
+  font-size:clamp(1.4rem,4vw,1.8rem); 
+  filter:drop-shadow(0 0 8px var(--rose)); 
+}
+
+/* ── Scene 4: Wish Room ── */
+#scene-wish {
+  flex-direction:column; align-items:center; justify-content:center;
+  padding:60px 20px;
+  background:radial-gradient(ellipse at 50% 50%,#1a0a2e 0%,var(--midnight) 70%);
+}
+.envelope-wrapper { text-align:center; position:relative; }
+.envelope {
+  width:clamp(240px,50vw,340px); height:clamp(180px,35vw,250px);
+  margin:0 auto 32px; position:relative; cursor:none; transition:transform 0.3s;
+}
+.envelope:hover { transform:scale(1.03); }
+.envelope svg { width:100%; height:100%; }
+.envelope-flap { transition:transform 0.6s cubic-bezier(.4,2,.6,1); transform-origin:top; }
+.envelope.open .envelope-flap { transform:rotateX(180deg); }
+.envelope-open-hint {
+  font-family:'Dancing Script',cursive; font-size:1.2rem; color:var(--blush);
+  margin-bottom:20px; animation:pulse-text 2s ease-in-out infinite;
+}
+.wish-letter {
+  display:none; max-width:580px; background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,107,138,0.2); border-radius:24px;
+  padding:40px; backdrop-filter:blur(16px); position:relative; overflow:hidden; text-align:left;
+}
+.wish-letter.show { display:block; animation:fadeUp 0.7s ease; }
+.wish-letter::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:3px;
+  background:linear-gradient(90deg,var(--rose),var(--gold),var(--lavender));
+}
+.wish-letter h3 {
+  font-family:'Dancing Script',cursive; font-size:1.9rem; color:var(--blush); margin-bottom:20px;
+}
+.wish-letter p {
+  font-size:1rem; line-height:1.95; color:rgba(255,255,255,0.82);
+  margin-bottom:14px; font-family:'Cormorant Garamond',serif; font-style:italic;
+}
+.wish-signature {
+  font-family:'Dancing Script',cursive; font-size:1.5rem;
+  color:var(--lavender); text-align:right; margin-top:20px;
+}
+.wish-roses { text-align:center; font-size:2rem; margin-bottom:16px; letter-spacing:4px; }
+
+/* ── Scene 5: Game ── */
+#scene-game {
+  flex-direction:column; align-items:center; justify-content:center;
+  padding:40px 20px; text-align:center;
+  background:radial-gradient(ellipse at 40% 60%,#1f0a35 0%,var(--midnight) 65%);
+}
+
+/* ── Scene 6: Photo Gallery ── */
+#scene-gallery {
+  flex-direction:column; align-items:center;
+  padding:60px 20px;
+  background:radial-gradient(ellipse at 60% 40%,#1a0a2e 0%,var(--midnight) 70%);
+  overflow-y: auto;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 32px;
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.photo-card {
+  cursor: none;
+  transition: transform 0.3s ease;
+  animation: fadeIn 0.6s ease backwards;
+}
+
+.photo-card:nth-child(1) { animation-delay: 0.05s; }
+.photo-card:nth-child(2) { animation-delay: 0.1s; }
+.photo-card:nth-child(3) { animation-delay: 0.15s; }
+.photo-card:nth-child(4) { animation-delay: 0.2s; }
+.photo-card:nth-child(5) { animation-delay: 0.25s; }
+.photo-card:nth-child(6) { animation-delay: 0.3s; }
+.photo-card:nth-child(7) { animation-delay: 0.35s; }
+.photo-card:nth-child(8) { animation-delay: 0.4s; }
+.photo-card:nth-child(9) { animation-delay: 0.45s; }
+.photo-card:nth-child(10) { animation-delay: 0.5s; }
+.photo-card:nth-child(11) { animation-delay: 0.55s; }
+.photo-card:nth-child(12) { animation-delay: 0.6s; }
+
+.photo-card:hover {
+  transform: translateY(-8px) scale(1.02);
+}
+
+.photo-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 3px solid rgba(255,107,138,0.3);
+  background: linear-gradient(135deg, rgba(255,107,138,0.08), rgba(192,132,252,0.08));
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  transition: all 0.3s ease;
+  margin-bottom: 16px;
+}
+
+.photo-card:hover .photo-frame {
+  border-color: rgba(255,107,138,0.6);
+  box-shadow: 0 16px 48px rgba(255,107,138,0.3), 0 0 50px rgba(192,132,252,0.2);
+}
+
+.gallery-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-placeholder-small {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.02);
+  color: rgba(255,255,255,0.4);
+  gap: 8px;
+}
+
+.photo-placeholder-small span {
+  font-size: 4rem;
+  opacity: 0.6;
+}
+
+.photo-placeholder-small p {
+  font-size: 1rem;
+  font-family: 'Playfair Display', serif;
+  margin-top: 8px;
+}
+
+.photo-card-caption {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  color: rgba(255,255,255,0.75);
+  text-align: center;
+  line-height: 1.5;
+  padding: 0 8px;
+}
+
+/* Photo Modal (Fullscreen) */
+.photo-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background: rgba(0,0,0,0.95);
+  backdrop-filter: blur(10px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.3s ease;
+}
+
+.photo-modal.show {
+  display: flex;
+}
+
+.modal-content {
+  position: relative;
+  max-width: 90vw;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+#modal-image {
+  max-width: 100%;
+  max-height: 75vh;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+  border: 2px solid rgba(255,107,138,0.4);
+  animation: scaleIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.modal-caption {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.3rem;
+  color: var(--blush);
+  text-align: center;
+}
+
+.modal-counter {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.5);
+  font-family: 'DM Sans', sans-serif;
+}
+
+.modal-close {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  width: 48px;
+  height: 48px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 50%;
+  color: white;
+  font-size: 1.5rem;
+  cursor: none;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(8px);
+}
+
+.modal-close:hover {
+  background: rgba(255,107,138,0.4);
+  transform: rotate(90deg);
+}
+
+.modal-nav {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 56px;
+  height: 56px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 50%;
+  color: white;
+  font-size: 2rem;
+  cursor: none;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(8px);
+}
+
+.modal-prev {
+  left: 24px;
+}
+
+.modal-next {
+  right: 24px;
+}
+
+.modal-nav:hover {
+  background: rgba(255,107,138,0.3);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.modal-nav:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+/* ── Original Scene 5: Game continues ── */
+#scene-game {
+  flex-direction:column; align-items:center; justify-content:center;
+  padding:40px 20px; text-align:center;
+  background:radial-gradient(ellipse at 40% 60%,#1f0a35 0%,var(--midnight) 65%);
+}
+#game-arena {
+  position:relative; width:min(480px,90vw); height:min(360px,65vw); max-height:400px;
+  background:rgba(255,255,255,0.03); border:1px solid rgba(255,107,138,0.15);
+  border-radius:20px; overflow:hidden; cursor:none; margin:24px 0;
+}
+.heart-balloon {
+  position:absolute; font-size:clamp(24px,5vw,36px); cursor:none;
+  user-select:none; animation:floatUp var(--dur,3s) linear forwards;
+  filter:drop-shadow(0 0 8px var(--rose)); transition:transform 0.1s;
+}
+.heart-balloon:hover { transform:scale(1.2); }
+.pop-burst {
+  position:absolute; pointer-events:none;
+  font-size:2rem; animation:burst 0.5s ease forwards;
+}
+.game-hud {
+  display:flex; gap:32px; align-items:center; justify-content:center;
+  font-family:'Playfair Display',serif; font-size:1.2rem;
+}
+.hud-item { display:flex; flex-direction:column; align-items:center; gap:4px; }
+.hud-label {
+  font-size:0.75rem; color:rgba(255,255,255,0.4);
+  font-family:'DM Sans',sans-serif; text-transform:uppercase; letter-spacing:1px;
+}
+.hud-value { font-size:1.8rem; color:var(--blush); }
+#timer-bar { width:min(480px,90vw); height:6px; background:rgba(255,255,255,0.1); border-radius:6px; overflow:hidden; }
+#timer-fill {
+  height:100%; background:linear-gradient(90deg,var(--rose),var(--gold),var(--lavender));
+  border-radius:6px; transition:width 1s linear;
+}
+.game-btn {
+  background:linear-gradient(135deg,var(--rose),var(--lavender));
+  border:none; border-radius:50px; padding:14px 36px; font-size:1rem;
+  font-weight:500; color:#fff; cursor:none;
+  transition:transform 0.2s,box-shadow 0.2s; box-shadow:0 0 20px var(--glow);
+}
+.game-btn:hover { transform:scale(1.05); box-shadow:0 0 35px var(--glow); }
+
+/* ── Scene 7: Secret ── */
+#scene-secret {
+  flex-direction:column; align-items:center; justify-content:center;
+  padding:60px 20px; text-align:center;
+  background:radial-gradient(ellipse at 50% 50%,#2d0845 0%,var(--midnight) 65%);
+}
+.secret-glow {
+  position:absolute; inset:0;
+  background:radial-gradient(circle at 50% 50%,rgba(255,107,138,0.1) 0%,transparent 70%);
+  pointer-events:none; animation:breathe 4s ease-in-out infinite;
+}
+.secret-card {
+  max-width:640px; background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,107,138,0.25); border-radius:28px;
+  padding:clamp(28px,5vw,56px); backdrop-filter:blur(20px); position:relative; z-index:2;
+  box-shadow:0 0 60px rgba(255,107,138,0.15),0 20px 60px rgba(0,0,0,0.4);
+}
+.secret-card::before {
+  content:''; position:absolute; inset:-1px; border-radius:29px;
+  background:linear-gradient(135deg,rgba(255,107,138,0.3),rgba(245,200,66,0.2),rgba(192,132,252,0.3),transparent);
+  z-index:-1;
+}
+#typed-message {
+  font-family:'Cormorant Garamond',serif; font-style:italic;
+  font-size:clamp(1rem,2.5vw,1.3rem); line-height:2.1;
+  color:rgba(255,255,255,0.9); min-height:160px; text-align:left;
+}
+.cursor-blink {
+  display:inline-block; width:2px; height:1.2em;
+  background:var(--rose); margin-left:2px; vertical-align:middle;
+  animation:blink 0.8s infinite;
+}
+.heartbeat-visual {
+  font-size:3.5rem; animation:heartbeat 1.2s ease-in-out infinite;
+  display:block; margin-bottom:24px; filter:drop-shadow(0 0 20px var(--rose));
+}
+
+/* Photo Card in Secret Scene */
+.secret-photo-container {
+  margin-bottom: 32px;
+  animation: fadeUp 0.8s ease;
+}
+
+.secret-photo-frame {
+  position: relative;
+  width: clamp(200px, 60vw, 320px);
+  height: clamp(200px, 60vw, 320px);
+  margin: 0 auto 16px;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 2px solid rgba(255,107,138,0.3);
+  background: linear-gradient(135deg, rgba(255,107,138,0.08), rgba(192,132,252,0.08));
+  box-shadow: 0 10px 40px rgba(255,107,138,0.2), 0 0 60px rgba(192,132,252,0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.secret-photo-frame:hover {
+  transform: scale(1.03);
+  box-shadow: 0 15px 50px rgba(255,107,138,0.3), 0 0 80px rgba(192,132,252,0.2);
+}
+
+.secret-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.photo-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.02);
+  color: rgba(255,255,255,0.5);
+}
+
+.photo-caption {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+  color: rgba(255,255,255,0.7);
+  text-align: center;
+  animation: fadeIn 1s ease 0.3s backwards;
+}
+
+/* ── Scene 8: Ending ── */
+#scene-ending {
+  flex-direction:column; align-items:center; justify-content:center;
+  padding:60px 20px; text-align:center;
+  background:radial-gradient(ellipse at 50% 20%,#3d0d5e 0%,var(--midnight) 70%);
+}
+#fireworks-canvas { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.ending-content { position:relative; z-index:2; }
+.ending-main {
+  font-family:'Dancing Script',cursive; font-size:clamp(2.2rem,7vw,5rem);
+  background:linear-gradient(135deg,#fff,var(--blush),var(--gold),var(--lavender));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  line-height:1.2; margin-bottom:20px;
+  filter:drop-shadow(0 0 30px rgba(255,107,138,0.6));
+  animation:float-title 3s ease-in-out infinite;
+}
+.ending-sub {
+  font-family:'Playfair Display',serif; font-style:italic;
+  font-size:clamp(1rem,2.5vw,1.3rem); color:rgba(255,255,255,0.6); margin-bottom:40px;
+}
+.ending-btns { display:flex; flex-wrap:wrap; gap:16px; justify-content:center; }
+.btn-love {
+  background:linear-gradient(135deg,var(--rose),#ff3d6e); border:none;
+  border-radius:50px; padding:14px 32px; font-size:1rem; color:#fff; cursor:none;
+  transition:transform 0.2s,box-shadow 0.2s; box-shadow:0 0 25px rgba(255,61,110,0.5); font-weight:500;
+}
+.btn-love:hover { transform:scale(1.07); box-shadow:0 0 45px rgba(255,61,110,0.7); }
+.btn-replay {
+  background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.2);
+  border-radius:50px; padding:14px 32px; font-size:1rem; color:#fff; cursor:none;
+  transition:transform 0.2s,background 0.2s; font-weight:500;
+}
+.btn-replay:hover { transform:scale(1.05); background:rgba(255,255,255,0.14); }
+
+.ending-romantic-card {
+  background: linear-gradient(145deg, rgba(255,107,138,0.1), rgba(245,200,66,0.08), rgba(192,132,252,0.1));
+  border: 1px solid rgba(255,107,138,0.3);
+  border-radius: 24px; padding: 28px 36px; margin-bottom: 36px;
+  backdrop-filter: blur(16px); max-width: 480px; position: relative; overflow: hidden;
+}
+.ending-romantic-card::before {
+  content:''; position:absolute; inset:0; border-radius:24px;
+  background: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,107,138,0.02) 10px, rgba(255,107,138,0.02) 20px);
+}
+.ending-card-roses {
+  font-size:2rem; margin-bottom:12px; letter-spacing:6px;
+  filter:drop-shadow(0 0 10px var(--rose));
+}
+.ending-card-text {
+  font-family:'Cormorant Garamond',serif; font-style:italic;
+  font-size:1.1rem; color:rgba(255,255,255,0.85); line-height:1.8; position:relative; z-index:1;
+}
+
+/* ── Floating Hearts ── */
+.floating-heart {
+  position:fixed; pointer-events:none;
+  font-size:clamp(12px,3vw,22px); opacity:0;
+  animation:float-heart var(--fh-dur,8s) ease-in var(--fh-delay,0s) infinite; z-index:0;
+}
+
+/* ── Progress Dots ── */
+#progress-dots {
+  position:fixed; left:20px; top:50%; transform:translateY(-50%);
+  display:flex; flex-direction:column; gap:10px; z-index:400;
+}
+.dot {
+  width:8px; height:8px; border-radius:50%;
+  background:rgba(255,255,255,0.2); transition:background 0.3s,transform 0.3s;
+}
+.dot.active { background:var(--rose); transform:scale(1.4); }
+
+/* ── Toast ── */
+#toast {
+  position:fixed; bottom:80px; left:50%; transform:translateX(-50%);
+  background:linear-gradient(135deg,rgba(255,107,138,0.92),rgba(192,132,252,0.92));
+  color:#fff; border-radius:14px; padding:12px 24px; font-size:0.9rem;
+  font-weight:500; opacity:0; pointer-events:none;
+  transition:opacity 0.3s; backdrop-filter:blur(10px); z-index:600; white-space:nowrap;
+}
+#toast.show { opacity:1; }
+
+/* ── Back Button ── */
+.btn-back {
+  position:absolute; top:24px; left:24px;
+  background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15);
+  border-radius:50px; padding:8px 20px; color:rgba(255,255,255,0.7);
+  font-size:0.85rem; cursor:none; transition:background 0.2s;
+}
+.btn-back:hover { background:rgba(255,255,255,0.15); }
+
+/* ── Confetti ── */
+.confetti-piece {
+  position:fixed; width:8px; height:8px; pointer-events:none;
+  z-index:700; border-radius:2px;
+  animation:confetti-fall var(--cf-dur,4s) ease-in var(--cf-delay,0s) forwards;
+}
+
+/* ── Chat Overlay ── */
+#chat-overlay {
+  position:fixed; inset:0; z-index:800;
+  background:rgba(0,0,0,0.7); backdrop-filter:blur(8px);
+  display:none; align-items:flex-end; justify-content:center; padding-bottom:40px;
+}
+#chat-overlay.show { display:flex; }
+.chat-box {
+  background:rgba(20,10,40,0.95); border:1px solid rgba(255,107,138,0.2);
+  border-radius:20px; width:min(380px,90vw); overflow:hidden; animation:slideUp 0.5s ease;
+}
+.chat-header {
+  padding:14px 20px;
+  background:linear-gradient(90deg,rgba(255,107,138,0.2),rgba(192,132,252,0.2));
+  border-bottom:1px solid rgba(255,255,255,0.07);
+  display:flex; align-items:center; gap:10px;
+}
+.chat-avatar { font-size:1.8rem; }
+.chat-name { font-family:'Playfair Display',serif; font-size:1rem; }
+.chat-status { font-size:0.75rem; color:var(--rose); }
+.chat-messages {
+  padding:16px; max-height:200px; overflow-y:auto;
+  display:flex; flex-direction:column; gap:10px;
+}
+.chat-msg {
+  max-width:80%; padding:10px 14px; border-radius:16px;
+  font-size:0.88rem; line-height:1.5; opacity:0; animation:fadeIn 0.4s ease forwards;
+}
+.chat-msg.received {
+  background:rgba(255,255,255,0.08); align-self:flex-start; border-bottom-left-radius:4px;
+}
+.chat-msg.sent {
+  background:linear-gradient(135deg,rgba(255,107,138,0.3),rgba(192,132,252,0.3));
+  align-self:flex-end; border-bottom-right-radius:4px;
+}
+.chat-close {
+  width:100%; padding:12px; background:none;
+  border:none; border-top:1px solid rgba(255,255,255,0.07);
+  color:rgba(255,255,255,0.5); font-size:0.85rem; cursor:none; transition:color 0.2s;
+}
+.chat-close:hover { color:#fff; }
+
+/* ── Decorative Divider ── */
+.rose-divider { display:flex; align-items:center; gap:12px; margin:8px 0; opacity:0.6; }
+.rose-divider::before, .rose-divider::after {
+  content:''; flex:1; height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,107,138,0.5),transparent);
+}
+
+/* ── Animations ── */
+@keyframes load         { from{width:0} to{width:100%} }
+@keyframes heartbeat    { 0%,100%{transform:scale(1)} 50%{transform:scale(1.2)} }
+@keyframes fadeUp       { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+@keyframes petal-fall   { 0%{opacity:0;transform:translateY(-20px) rotate(0deg) translateX(0)} 10%{opacity:0.7} 90%{opacity:0.3} 100%{opacity:0;transform:translateY(110vh) rotate(360deg) translateX(var(--px,30px))} }
+@keyframes pulse-text   { 0%,100%{opacity:0.7} 50%{opacity:1} }
+@keyframes float-heart  { 0%{opacity:0;transform:translateY(100vh) scale(0.5) rotate(0deg)} 10%{opacity:0.35} 90%{opacity:0.1} 100%{opacity:0;transform:translateY(-50px) scale(1.2) rotate(30deg)} }
+@keyframes float-title  { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+@keyframes floatUp      { 0%{transform:translateY(0) rotate(-10deg);opacity:1} 100%{transform:translateY(-420px) rotate(10deg);opacity:0} }
+@keyframes burst        { 0%{transform:scale(0);opacity:1} 100%{transform:scale(3);opacity:0} }
+@keyframes breathe      { 0%,100%{opacity:0.5} 50%{opacity:1} }
+@keyframes blink        { 0%,100%{opacity:1} 50%{opacity:0} }
+@keyframes confetti-fall{ 0%{transform:translateY(-20px) rotate(0deg);opacity:1} 100%{transform:translateY(110vh) rotate(720deg);opacity:0} }
+@keyframes slideUp      { from{transform:translateY(60px);opacity:0} to{transform:translateY(0);opacity:1} }
+@keyframes fadeIn       { from{opacity:0;transform:scale(0.9)} to{opacity:1;transform:scale(1)} }
+@keyframes scaleIn      { from{opacity:0;transform:scale(0.8)} to{opacity:1;transform:scale(1)} }
+
+/* ── Responsive ── */
+@media(max-width:900px){
+  .gallery-grid       { grid-template-columns:repeat(3,1fr); gap:24px; }
+}
+
+@media(max-width:700px){
+  .gallery-grid       { grid-template-columns:repeat(2,1fr); gap:20px; }
+  .photo-card-caption { font-size:1rem; }
+}
+
+/* iPhone 13, 12, X, XR and similar (390px - 428px) */
+@media(max-width:600px){
+  .rooms-grid         { grid-template-columns:1fr; }
+  .memory-grid        { grid-template-columns:repeat(2,1fr); }
+  .gallery-grid       { 
+    grid-template-columns:repeat(2,1fr); 
+    gap:16px; 
+    padding:0 16px;
+    max-width:100%;
+  }
+  #progress-dots      { display:none; }
+  .flip-card          { height:250px; }
+  .flip-back          { padding:16px 12px; gap:6px; }
+  .flip-back .memory-title { font-size:0.95rem; margin-bottom:4px; }
+  .flip-back p        { font-size:0.75rem; line-height:1.4; max-height:120px; }
+  .flip-back-icon     { font-size:1.5rem; }
+  .modal-nav          { width:44px; height:44px; font-size:1.5rem; }
+  .modal-prev         { left:12px; }
+  .modal-next         { right:12px; }
+  .modal-close        { width:40px; height:40px; top:16px; right:16px; }
+  .photo-card-caption { font-size:0.9rem; }
+  
+  /* iPhone specific adjustments */
+  .scene-header h2    { font-size:clamp(1.6rem,6vw,2rem); }
+  .scene-header p     { font-size:0.85rem; padding:0 16px; }
+  #scene-gallery      { padding:40px 10px; }
+  .btn-back           { top:16px; left:16px; padding:6px 16px; font-size:0.8rem; }
+  .game-btn           { padding:12px 28px; font-size:0.95rem; }
+  
+  /* Photo frame adjustments for iPhone */
+  .photo-frame {
+    border-radius:16px;
+    border-width:2px;
+    margin-bottom:12px;
+  }
+  
+  .photo-placeholder-small span { font-size:3rem; }
+  .photo-placeholder-small p { font-size:0.85rem; }
+  
+  /* Modal adjustments for iPhone */
+  .modal-content { 
+    padding:0 10px; 
+    max-width:95vw;
+  }
+  #modal-image { 
+    max-height:70vh; 
+    border-radius:12px;
+    border-width:2px;
+  }
+  .modal-caption { 
+    font-size:1.1rem; 
+    padding:0 20px;
+  }
+  .modal-counter { font-size:0.85rem; }
+  
+  /* Touch-friendly buttons */
+  .photo-card {
+    -webkit-tap-highlight-color:rgba(255,107,138,0.2);
+  }
+}
+
+/* Small iPhone (SE, Mini) and narrow phones (< 380px) */
+@media(max-width:380px){
+  .gallery-grid       { 
+    grid-template-columns:1fr; 
+    gap:20px;
+    padding:0 12px;
+  }
+  .photo-card-caption { font-size:1rem; }
+  .scene-header h2    { font-size:1.5rem; }
+  #scene-gallery      { padding:30px 8px; }
+  
+  .photo-frame {
+    max-width:340px;
+    margin:0 auto 14px;
+  }
+  
+  .modal-nav { width:40px; height:40px; }
+  .modal-prev { left:8px; }
+  .modal-next { right:8px; }
+}

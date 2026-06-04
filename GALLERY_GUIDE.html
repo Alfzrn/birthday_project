@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📸 Panduan Photo Gallery</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 40px 20px;
+      color: #333;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+    h1 {
+      color: #764ba2;
+      margin-bottom: 10px;
+      font-size: 2.2rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .subtitle {
+      color: #666;
+      margin-bottom: 30px;
+      font-style: italic;
+      font-size: 1.1rem;
+    }
+    .feature-box {
+      background: linear-gradient(135deg, #667eea15, #764ba215);
+      border-left: 4px solid #764ba2;
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 8px;
+    }
+    .feature-list {
+      list-style: none;
+      padding: 0;
+    }
+    .feature-list li {
+      padding: 8px 0;
+      padding-left: 28px;
+      position: relative;
+    }
+    .feature-list li::before {
+      content: "✨";
+      position: absolute;
+      left: 0;
+      font-size: 1.2rem;
+    }
+    .step {
+      background: #f8f9fa;
+      border-left: 4px solid #48bb78;
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 8px;
+    }
+    .step-number {
+      background: #48bb78;
+      color: white;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      margin-right: 10px;
+      font-size: 1.1rem;
+    }
+    .code {
+      background: #2d3748;
+      color: #68d391;
+      padding: 15px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin: 12px 0;
+      font-family: 'Courier New', monospace;
+      font-size: 0.85rem;
+      line-height: 1.7;
+    }
+    .grid-demo {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 20px 0;
+    }
+    .grid-item {
+      aspect-ratio: 1;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+      font-size: 1rem;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+      padding: 20px;
+    }
+    .tip {
+      background: #e6fffa;
+      border: 1px solid #81e6d9;
+      padding: 15px;
+      border-radius: 8px;
+      margin: 20px 0;
+    }
+    .tip::before {
+      content: "💡 ";
+      font-size: 1.2rem;
+    }
+    .warning {
+      background: #fff5f5;
+      border: 1px solid #fc8181;
+      padding: 15px;
+      border-radius: 8px;
+      margin: 20px 0;
+    }
+    .warning::before {
+      content: "⚠️ ";
+      font-size: 1.2rem;
+    }
+    .file-structure {
+      background: #f7fafc;
+      border: 1px solid #e2e8f0;
+      padding: 15px;
+      border-radius: 8px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.9rem;
+      line-height: 1.8;
+    }
+    .keyboard-key {
+      display: inline-block;
+      padding: 4px 10px;
+      background: #2d3748;
+      color: white;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 0.9rem;
+      margin: 0 4px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+    }
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    th {
+      background: #764ba2;
+      color: white;
+      font-weight: 600;
+    }
+    tr:hover {
+      background: #f7fafc;
+    }
+    @media (max-width: 700px) {
+      .grid-demo {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 500px) {
+      .grid-demo {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1><span>📸</span> Photo Gallery - 12 Momen Indah</h1>
+    <p class="subtitle">Scene baru dengan 12 foto kenangan yang cantik dan interaktif</p>
+
+    <!-- Fitur -->
+    <div class="feature-box">
+      <h3 style="margin-bottom: 12px; color: #764ba2;">✨ Fitur Gallery</h3>
+      <ul class="feature-list">
+        <li><strong>12 Photo Cards</strong> dalam grid layout yang rapi</li>
+        <li><strong>Fullscreen Modal</strong> untuk melihat foto lebih detail</li>
+        <li><strong>Navigasi Arrow</strong> untuk berpindah antar foto</li>
+        <li><strong>Keyboard Support</strong> untuk navigasi cepat</li>
+        <li><strong>Hover Effects</strong> dengan shadow & glow cantik</li>
+        <li><strong>Staggered Animation</strong> saat page load</li>
+        <li><strong>Responsive Design</strong> untuk mobile & desktop</li>
+      </ul>
+    </div>
+
+    <!-- Preview Grid -->
+    <h3 style="margin: 32px 0 16px; color: #764ba2;">Preview Layout (3×4 Grid - Lebih Besar!)</h3>
+    <div class="grid-demo">
+      <div class="grid-item">Foto 1</div>
+      <div class="grid-item">Foto 2</div>
+      <div class="grid-item">Foto 3</div>
+      <div class="grid-item">Foto 4</div>
+      <div class="grid-item">Foto 5</div>
+      <div class="grid-item">Foto 6</div>
+      <div class="grid-item">Foto 7</div>
+      <div class="grid-item">Foto 8</div>
+      <div class="grid-item">Foto 9</div>
+      <div class="grid-item">Foto 10</div>
+      <div class="grid-item">Foto 11</div>
+      <div class="grid-item">Foto 12</div>
+    </div>
+
+    <!-- Langkah-langkah -->
+    <h2 style="margin: 40px 0 20px; color: #764ba2;">🎯 Cara Menggunakan</h2>
+
+    <div class="step">
+      <span class="step-number">1</span>
+      <strong>Siapkan 12 Foto Terbaik</strong>
+      <p style="margin-top: 12px;">Pilih foto kenangan yang paling berkesan. Format yang didukung:</p>
+      <table style="margin-top: 12px; font-size: 0.9rem;">
+        <tr>
+          <th>Format</th>
+          <th>Ukuran Ideal</th>
+          <th>Max Size</th>
+        </tr>
+        <tr>
+          <td>JPG/JPEG</td>
+          <td>800×800 px (1:1)</td>
+          <td>2 MB</td>
+        </tr>
+        <tr>
+          <td>PNG</td>
+          <td>1080×1080 px</td>
+          <td>2 MB</td>
+        </tr>
+        <tr>
+          <td>WebP</td>
+          <td>800×800 px</td>
+          <td>1 MB</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="step">
+      <span class="step-number">2</span>
+      <strong>Rename & Organize File</strong>
+      <p style="margin-top: 12px;">Beri nama file sesuai urutan:</p>
+      <div class="file-structure" style="margin-top: 12px;">
+assets/gallery/<br>
+├── photo1.jpg  ← Foto pertama<br>
+├── photo2.jpg  ← Foto kedua<br>
+├── photo3.jpg  ← Foto ketiga<br>
+├── photo4.jpg<br>
+├── photo5.jpg<br>
+├── photo6.jpg<br>
+├── photo7.jpg<br>
+├── photo8.jpg<br>
+├── photo9.jpg<br>
+├── photo10.jpg<br>
+├── photo11.jpg<br>
+└── photo12.jpg ← Foto terakhir
+      </div>
+    </div>
+
+    <div class="step">
+      <span class="step-number">3</span>
+      <strong>Edit File HTML</strong>
+      <p style="margin-top: 12px;">Buka <code style="background:#eee;padding:2px 6px;border-radius:3px;">index.html</code>, cari bagian <strong>"SCENE 6 — PHOTO GALLERY"</strong></p>
+      
+      <p style="margin-top: 16px; font-weight: 600;">Untuk setiap Photo Card (1-12):</p>
+      
+      <p style="margin-top: 12px; color: #e53e3e;"><strong>❌ Hapus bagian ini:</strong></p>
+      <div class="code">
+&lt;div class="photo-placeholder-small"&gt;<br>
+&nbsp;&nbsp;&lt;span&gt;📷&lt;/span&gt;<br>
+&nbsp;&nbsp;&lt;p&gt;Momen 1&lt;/p&gt;<br>
+&lt;/div&gt;
+      </div>
+
+      <p style="margin-top: 16px; color: #38a169;"><strong>✅ Ganti dengan ini:</strong></p>
+      <div class="code">
+&lt;img src="assets/gallery/photo1.jpg" <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;alt="Moment 1" <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;class="gallery-photo"&gt;
+      </div>
+
+      <div class="tip" style="margin-top: 16px;">
+        <strong>Tips:</strong> Lakukan untuk ke-12 foto. Sesuaikan nomor file (photo1.jpg, photo2.jpg, dst.)
+      </div>
+    </div>
+
+    <div class="step">
+      <span class="step-number">4</span>
+      <strong>Edit Caption (Opsional)</strong>
+      <p style="margin-top: 12px;">Sesuaikan caption untuk setiap foto:</p>
+      <div class="code" style="margin-top: 12px;">
+&lt;div class="photo-card-caption"&gt;<br>
+&nbsp;&nbsp;Kenangan pertama kita  <span style="color:#fbbf24;">← Edit ini!</span><br>
+&lt;/div&gt;
+      </div>
+      <p style="margin-top: 12px;">Contoh caption yang bisa digunakan:</p>
+      <ul style="margin: 12px 0; padding-left: 28px; line-height: 1.8;">
+        <li>"Hari pertama kita bertemu 💕"</li>
+        <li>"Liburan ke pantai yang seru"</li>
+        <li>"Makan malam romantis"</li>
+        <li>"Ultah tahun lalu yang memorable"</li>
+        <li>"Moment termanis kita"</li>
+      </ul>
+    </div>
+
+    <div class="step">
+      <span class="step-number">5</span>
+      <strong>Save & Test</strong>
+      <p style="margin-top: 12px;">Simpan file HTML dan buka di browser untuk melihat hasilnya! 🎉</p>
+    </div>
+
+    <!-- Keyboard Shortcuts -->
+    <div class="feature-box" style="margin-top: 40px;">
+      <h3 style="margin-bottom: 12px; color: #764ba2;">⌨️ Keyboard Shortcuts</h3>
+      <p style="margin-bottom: 12px;">Saat dalam mode fullscreen (modal):</p>
+      <table>
+        <tr>
+          <th>Tombol</th>
+          <th>Fungsi</th>
+        </tr>
+        <tr>
+          <td><span class="keyboard-key">←</span></td>
+          <td>Foto sebelumnya</td>
+        </tr>
+        <tr>
+          <td><span class="keyboard-key">→</span></td>
+          <td>Foto selanjutnya</td>
+        </tr>
+        <tr>
+          <td><span class="keyboard-key">ESC</span></td>
+          <td>Keluar dari fullscreen</td>
+        </tr>
+        <tr>
+          <td><span class="keyboard-key">Click</span> di area gelap</td>
+          <td>Keluar dari fullscreen</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Warning -->
+    <div class="warning">
+      <strong>Troubleshooting:</strong><br><br>
+      <strong>Foto tidak muncul?</strong> Pastikan:<br>
+      • Path file benar (case-sensitive!)<br>
+      • File ada di folder <code>assets/gallery/</code><br>
+      • Nama file sesuai di HTML (photo1.jpg, bukan Photo1.JPG)<br>
+      • Browser sudah di-refresh (Ctrl+F5 / Cmd+Shift+R)<br><br>
+      
+      <strong>Layout berantakan?</strong><br>
+      • Gunakan foto dengan rasio 1:1 (square)<br>
+      • Kompres foto jika terlalu besar (>2MB)
+    </div>
+
+    <!-- Footer -->
+    <div style="text-align: center; margin-top: 40px; padding-top: 30px; border-top: 2px solid #e2e8f0;">
+      <p style="color: #764ba2; font-size: 1.3rem; font-weight: bold;">Selamat membuat gallery! 💖</p>
+      <p style="color: #666; margin-top: 10px;">12 foto, 12 cerita, satu cinta yang indah</p>
+      <p style="color: #999; margin-top: 20px; font-size: 0.9rem;">
+        Scene Gallery sudah otomatis ditambahkan di Map Room<br>
+        Klik icon 📸 untuk masuk ke gallery
+      </p>
+    </div>
+  </div>
+</body>
+</html>

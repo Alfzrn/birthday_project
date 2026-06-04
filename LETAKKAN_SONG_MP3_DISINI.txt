@@ -1,0 +1,12 @@
+📌 INSTRUKSI MUSIK
+
+Taruh file musik dengan nama:  song.mp3
+
+di folder ini (folder yang sama dengan file ini)
+
+Setelah itu:
+1. Refresh browser (Ctrl+F5)
+2. Klik tombol 🎵
+3. Enjoy! 🎉
+
+Baca: CARA_TAMBAH_MUSIK.txt untuk panduan lengkap

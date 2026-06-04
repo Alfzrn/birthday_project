@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  
+  <!-- iOS Specific Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="format-detection" content="telephone=no">
+  
+  <!-- Theme Color -->
+  <meta name="theme-color" content="#0a0714">
+  
+  <title>Happy Birthday, My Love 💖</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=Dancing+Script:wght@600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ── Custom Cursor ── -->
+<div id="cursor">🎂</div>
+<div id="cursor-trail">✨</div>
+
+<!-- ── Loading Screen ── -->
+<div id="loading">
+  <div class="loading-heart">🎂</div>
+  <div class="loading-text">Menyiapkan kejutan ulang tahun untukmu… 🎂</div>
+  <div class="loading-bar"><div class="loading-bar-fill"></div></div>
+</div>
+
+<!-- ── Music Button ── -->
+<button id="music-btn" title="Toggle Music">🎵</button>
+<div class="music-label" id="music-label">🎵 Putar Musik Birthday</div>
+
+<!-- ── Toast Notification ── -->
+<div id="toast"></div>
+
+<!-- ── Progress Dots ── -->
+<div id="progress-dots">
+  <div class="dot active" data-scene="opening"></div>
+  <div class="dot" data-scene="map"></div>
+  <div class="dot" data-scene="memory"></div>
+  <div class="dot" data-scene="wish"></div>
+  <div class="dot" data-scene="game"></div>
+  <div class="dot" data-scene="gallery"></div>
+  <div class="dot" data-scene="secret"></div>
+  <div class="dot" data-scene="ending"></div>
+</div>
+
+<!-- ── Chat Overlay ── -->
+<div id="chat-overlay">
+  <div class="chat-box">
+    <div class="chat-header">
+      <div class="chat-avatar">🎂</div>
+      <div>
+        <div class="chat-name">My Love</div>
+        <div class="chat-status">● Online sekarang</div>
+      </div>
+    </div>
+    <div class="chat-messages" id="chat-messages"></div>
+    <button class="chat-close" onclick="closeChat()">Tutup ×</button>
+  </div>
+</div>
+
+<!-- ── Ambient Elements ── -->
+<div id="floating-hearts"></div>
+<div id="petals-container"></div>
+
+
+<!-- ================================================================
+     SCENE 1 — OPENING
+     ================================================================ -->
+<div class="scene active" id="scene-opening">
+  <canvas id="stars-canvas"></canvas>
+  <div class="opening-content">
+    <div class="opening-hero-card">
+      <div class="hero-card-roses">🎂 🎉 🎈</div>
+      <div class="opening-subtitle">Hari ini adalah harimu…</div>
+      <div class="opening-title">Happy Birthday,<br>My Love 🎂</div>
+      <div class="rose-divider">🎊</div>
+      <div class="opening-desc">Aku sudah menyiapkan sesuatu spesial untuk merayakan hari ulang tahunmu. Sebuah perjalanan kecil penuh kejutan, hadiah, dan cinta — semua untukmu!</div>
+    </div>
+    <button class="btn-start" onclick="goToScene('map')">Mulai Perayaan 🎉</button>
+  </div>
+</div>
+
+
+<!-- ================================================================
+     SCENE 2 — MAP
+     ================================================================ -->
+<div class="scene" id="scene-map">
+  <button class="btn-back" onclick="goToScene('opening')">← Kembali</button>
+  <div class="map-title">Pilih Ruanganmu 💌</div>
+  <div class="map-sub">Setiap ruangan menyimpan sesuatu untukmu. Jelajahi semuanya.</div>
+  <div class="rooms-grid">
+
+    <div class="room-card" onclick="goToScene('memory')">
+      <span class="room-icon">🌸</span>
+      <div class="room-name">Memory Lane</div>
+      <div class="room-desc">Kenangan-kenangan kecil kita yang paling berarti. Sentuh kartu-kartunya.</div>
+    </div>
+
+    <div class="room-card" onclick="goToScene('wish')">
+      <span class="room-icon">💌</span>
+      <div class="room-name">Wish Room</div>
+      <div class="room-desc">Sebuah amplop untukmu, berisi kata-kata yang sudah lama ingin aku ucapkan.</div>
+    </div>
+
+    <div class="room-card" onclick="goToScene('game')">
+      <span class="room-icon">🎈</span>
+      <div class="room-name">Love Catch Game</div>
+      <div class="room-desc">Tangkap sebanyak mungkin cinta yang beterbangan! Kumpulkan 15 hati untuk membuka pesan rahasia.</div>
+    </div>
+
+    <div class="room-card" onclick="goToScene('gallery')">
+      <span class="room-icon">📸</span>
+      <div class="room-name">Photo Gallery</div>
+      <div class="room-desc">12 momen indah kita bersama. Setiap foto menyimpan cerita istimewa.</div>
+    </div>
+
+    <div class="room-card locked" id="secret-card">
+      <span class="room-locked">🔒</span>
+      <span class="room-icon">🌙</span>
+      <div class="room-name">Secret Corner</div>
+      <div class="room-desc">Terkunci. Mainkan Love Catch Game dan kumpulkan cukup hati untuk membukanya.</div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ================================================================
+     SCENE 3 — MEMORY LANE
+     ================================================================ -->
+<div class="scene" id="scene-memory">
+  <button class="btn-back" onclick="goToScene('map')">← Kembali</button>
+  <div class="scene-header">
+    <h2>Memory Lane 🎂</h2>
+    <p>Sentuh kartu untuk membaliknya dan membaca kisah hari istimewamu</p>
+  </div>
+  <div class="memory-grid" id="memory-grid"></div>
+  <button class="game-btn" onclick="goToScene('map')">Kembali ke Peta</button>
+</div>
+
+
+<!-- ================================================================
+     SCENE 4 — WISH ROOM
+     ================================================================ -->
+<div class="scene" id="scene-wish">
+  <button class="btn-back" onclick="goToScene('map')">← Kembali</button>
+  <div class="scene-header">
+    <h2>Wish Room 💌</h2>
+    <p>Ada sesuatu untukmu di sini, Pencet Suratnya</p>
+  </div>
+  <div class="envelope-wrapper">
+    <div class="envelope-open-hint" id="env-hint">Klik untuk membuka ✨</div>
+    <div class="envelope" id="envelope" onclick="openEnvelope()">
+      <svg viewBox="0 0 340 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="envGrad" x1="0" y1="0" x2="340" y2="250" gradientUnits="userSpaceOnUse">
+            <stop offset="0%"   stop-color="#ff6b8a" stop-opacity="0.35"/>
+            <stop offset="50%"  stop-color="#f5c842" stop-opacity="0.2"/>
+            <stop offset="100%" stop-color="#c084fc" stop-opacity="0.35"/>
+          </linearGradient>
+          <linearGradient id="flapGrad" x1="0" y1="0" x2="340" y2="130" gradientUnits="userSpaceOnUse">
+            <stop offset="0%"   stop-color="#ff6b8a" stop-opacity="0.55"/>
+            <stop offset="100%" stop-color="#c084fc" stop-opacity="0.45"/>
+          </linearGradient>
+        </defs>
+        <rect width="340" height="250" rx="16" fill="url(#envGrad)" stroke="rgba(255,107,138,0.4)" stroke-width="1.5"/>
+        <path d="M0 250 L170 120 L340 250 Z" fill="rgba(192,132,252,0.18)"/>
+        <path d="M0 60 L170 140 L0 250 Z"   fill="rgba(255,107,138,0.12)"/>
+        <path d="M340 60 L170 140 L340 250 Z" fill="rgba(255,107,138,0.12)"/>
+        <text x="170" y="168" text-anchor="middle" font-size="28" fill="rgba(255,107,138,0.95)">💖</text>
+        <text x="18"  y="238" font-size="16" fill="rgba(255,107,138,0.6)">🌹</text>
+        <text x="304" y="238" font-size="16" fill="rgba(255,107,138,0.6)">🌹</text>
+        <path class="envelope-flap" d="M0 60 L170 155 L340 60 L340 0 L0 0 Z"
+              fill="url(#flapGrad)" stroke="rgba(255,107,138,0.35)" stroke-width="1"/>
+      </svg>
+    </div>
+
+    <div class="wish-letter" id="wish-letter">
+      <div class="wish-roses">🐨 🎂 </div>
+      <h3>Happy Birthday, Koala! /h3>
+      <p>Halo Koala kecilku yang imut! Gak kerasa ya udah tambah  setahun lagi. Setiap hari bareng kamu tuh seru banget — dari yang lucu-lucu, kadang ngegemesin, sampe yang bikin ketawa-ketawa sendiri.</p>
+      <p>Di hari spesial kamu ini, gue cuma mau bilang: thank you udah jadi Koala gue yang paling gemesin sedunia. Tetap imut, tetap lucu, dan tetap ngegemesin kayak gini ya!</p>
+      <p>Selamat ulang tahun, Koala! Semoga makin banyak hal seru, makin banyak ketawa, dan semoga gue bisa terus nemenin kamu di setiap momen penting. Love you so much! 🐨💕</p>
+      <div class="rose-divider">🎊</div>
+      <div class="wish-signature">Your OLAF ❤️</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ================================================================
+     SCENE 5 — LOVE CATCH GAME
+     ================================================================ -->
+<div class="scene" id="scene-game">
+  <button class="btn-back" onclick="goToScene('map')">← Kembali</button>
+  <div class="scene-header">
+    <h2>Love Catch Game 🎈</h2>
+    <p>Tangkap 15 hati untuk membuka Secret Corner!</p>
+  </div>
+  <div class="game-hud">
+    <div class="hud-item"><div class="hud-label">Hati</div>  <div class="hud-value" id="score">0</div></div>
+    <div class="hud-item"><div class="hud-label">Target</div><div class="hud-value">15</div></div>
+    <div class="hud-item"><div class="hud-label">Waktu</div> <div class="hud-value" id="timer">30</div></div>
+  </div>
+  <div id="timer-bar"><div id="timer-fill" style="width:100%"></div></div>
+  <div id="game-arena"></div>
+  <button class="game-btn" id="game-start-btn" onclick="startGame()">Mulai Game 💕</button>
+  <div id="game-result" style="display:none; text-align:center; margin-top:16px;">
+    <div id="game-result-text" style="font-family:'Dancing Script',cursive; font-size:1.6rem; color:var(--blush); margin-bottom:12px;"></div>
+    <button class="game-btn" id="game-action-btn"></button>
+  </div>
+</div>
+
+
+<!-- ================================================================
+     SCENE 6 — PHOTO GALLERY
+     ================================================================ -->
+<div class="scene" id="scene-gallery">
+  <button class="btn-back" onclick="goToScene('map')">← Kembali</button>
+  <div class="scene-header">
+    <h2>Photo Gallery 📸</h2>
+    <p>12 momen indah yang kita lalui bersama</p>
+  </div>
+  
+  <div class="gallery-grid" id="gallery-grid">
+    
+    <!-- Photo Card 1 -->
+    <div class="photo-card" onclick="openPhotoModal(0)">
+      <div class="photo-frame">
+        <img src="assets/gallery/photo1.jpg" alt="Moment 1" class="gallery-photo">
+      </div>
+    </div>
+
+    <!-- Photo Card 2 -->
+    <div class="photo-card" onclick="openPhotoModal(1)">
+      <div class="photo-frame">
+        <img src="assets/gallery/photo2.jpg" alt="Moment 2" class="gallery-photo">
+      </div>
+    </div>
+
+    <!-- Photo Card 3 -->
+    <div class="photo-card" onclick="openPhotoModal(2)">
+      <div class="photo-frame">
+        <img src="assets/gallery/photo3.jpg" alt="Moment 3" class="gallery-photo">
+      </div>
+    </div>
+
+    <!-- Photo Card 4 -->
+    <div class="photo-card" onclick="openPhotoModal(3)">
+      <div class="photo-frame">
+        <img src="assets/gallery/photo4.jpg" alt="Moment 4" class="gallery-photo">
+      </div>
+    </div>
+
+    <!-- Photo Card 5 -->
+    <div class="photo-card" onclick="openPhotoModal(4)">
+      <div class="photo-frame">
+        <img src="assets/gallery/photo5.jpg" alt="Moment 5" class="gallery-photo">
+      </div>
+    </div>
+
+    <!-- Photo Card 6 -->
+    <div class="photo-card" onclick="openPhotoModal(5)">
+      <div class="photo-frame">
+        <img src="assets/gallery/photo6.jpg" alt="Moment 6" class="gallery-photo">
+      </div>
+    </div>
+
+    <!-- Photo Card 7 -->
+    <div class="photo-card" onclick="openPhotoModal(6)">
+      <div class="photo-frame">
+        <img src="assets/gallery/photo7.jpg" alt="Moment 7" class="gallery-photo">
+      </div>
+    </div>
+
+    <!-- Photo Card 8 -->
+    <div class="photo-card" onclick="openPhotoModal(7)">
+      <div class="photo-frame">
+        <img src="assets/gallery/photo8.jpg" alt="Moment 8" class="gallery-photo">
+      </div>
+    </div>
+
+    <!-- Photo Card 9 -->
+    <div class="photo-card" onclick="openPhotoModal(8)">
+      <div class="photo-frame">
+        <img src="assets/gallery/photo9.jpg" alt="Moment 9" class="gallery-photo">
+      </div>
+    </div>
+
+    <!-- Photo Card 10 -->
+    <div class="photo-card" onclick="openPhotoModal(9)">
+      <div class="photo-frame">
+        <img src="assets/gallery/photo10.jpg" alt="Moment 10" class="gallery-photo">
+      </div>
+    </div>
+
+    <!-- Photo Card 11 -->
+    <div class="photo-card" onclick="openPhotoModal(10)">
+      <div class="photo-frame">
+        <img src="assets/gallery/photo11.jpg" alt="Moment 11" class="gallery-photo">
+      </div>
+    </div>
+
+    <!-- Photo Card 12 -->
+    <div class="photo-card" onclick="openPhotoModal(11)">
+      <div class="photo-frame">
+        <img src="assets/gallery/photo12.jpg" alt="Moment 12" class="gallery-photo">
+      </div>
+    </div>
+
+  </div>
+  
+  <button class="game-btn" onclick="goToScene('map')" style="margin-top: 32px;">Kembali ke Peta</button>
+</div>
+
+<!-- Photo Modal for Fullscreen View -->
+<div id="photo-modal" class="photo-modal" onclick="closePhotoModal()">
+  <button class="modal-close" onclick="closePhotoModal()">✕</button>
+  <button class="modal-nav modal-prev" onclick="event.stopPropagation(); prevPhoto()">‹</button>
+  <button class="modal-nav modal-next" onclick="event.stopPropagation(); nextPhoto()">›</button>
+  <div class="modal-content">
+    <img id="modal-image" src="" alt="Gallery Photo">
+    <div class="modal-caption" id="modal-caption"></div>
+    <div class="modal-counter" id="modal-counter"></div>
+  </div>
+</div>
+
+
+<!-- ================================================================
+     SCENE 7 — SECRET MESSAGE
+     ================================================================ -->
+<div class="scene" id="scene-secret">
+  <button class="btn-back" onclick="goToScene('map')">← Kembali</button>
+  <div class="secret-glow"></div>
+  <div class="secret-card">
+    <span class="heartbeat-visual">💗</span>
+    
+    <!-- Photo Card Section -->
+    <div class="secret-photo-container">
+      <div class="secret-photo-frame">
+        <img src="assets/photo.jpg" alt="Special Memory" class="secret-photo">
+      </div>
+      <div class="photo-caption">Hampir Selesai, Tungguu sampaii tomboll muncul Yahh SAYANGGG 💖</div>
+    </div>
+    
+    <div id="typed-message"><span class="cursor-blink"></span></div>
+    <div style="margin-top:32px; text-align:center;">
+      <button class="game-btn" onclick="goToScene('ending')" id="ending-btn" style="display:none;">
+        Lihat Ending Spesial ✨
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ================================================================
+     SCENE 8 — ENDING
+     ================================================================ -->
+<div class="scene" id="scene-ending">
+  <canvas id="fireworks-canvas"></canvas>
+  <div class="ending-content">
+    <div class="ending-main">Happy Birthday,<br>My Love ❤️</div>
+    <div class="ending-sub">Semoga ulang tahun mu kali ini<br> Menjadi Langkah Awal untuk kesuksesan kamu kedepannyaa yaaa Lovvv</div>
+    <div class="ending-romantic-card">
+      <div class="ending-card-roses">🎂 🎉 🎈</div>
+      <div class="ending-card-text">"Setiap tahun bersamamu adalah hadiah terbaik yang bisa aku minta. Selamat ulang tahun — semoga semua impianmu menjadi nyata tahun ini yahhh cantikkk 💖."</div>
+    </div>
+    <div class="ending-btns">
+      <button class="btn-love"   onclick="loveBtnClick()">I lovv uu soo muchh 💕</button>
+      <button class="btn-replay" onclick="replay()">↺ Ulangi Lagi</button>
+    </div>
+    <div id="love-counter" style="margin-top:24px; font-family:'Dancing Script',cursive; font-size:1.1rem; color:var(--blush); opacity:0.8;"></div>
+  </div>
+</div>
+
+
+<!-- ================================================================
+     SCRIPTS
+     Urutan penting: data → music → scene → app
+     ================================================================ -->
+<script src="js/data.js"></script>
+<script src="js/music.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎵 Setup Musik - Birthday Project</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 40px 20px;
+      color: #333;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    h1 {
+      color: #764ba2;
+      margin-bottom: 10px;
+      font-size: 2.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    .status-box {
+      background: #fff3cd;
+      border: 2px solid #ffc107;
+      padding: 20px;
+      border-radius: 12px;
+      margin: 20px 0;
+      text-align: center;
+    }
+    .status-box.error {
+      background: #f8d7da;
+      border-color: #f44336;
+    }
+    .status-box.success {
+      background: #d4edda;
+      border-color: #4caf50;
+    }
+    .status-icon {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+    .step-box {
+      background: #f8f9fa;
+      border-left: 4px solid #764ba2;
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 8px;
+    }
+    .step-number {
+      background: #764ba2;
+      color: white;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      margin-right: 12px;
+      font-size: 1.2rem;
+    }
+    .file-path {
+      background: #2d3748;
+      color: #68d391;
+      padding: 15px;
+      border-radius: 8px;
+      font-family: 'Courier New', monospace;
+      margin: 15px 0;
+      overflow-x: auto;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+    .folder-tree {
+      background: #f7fafc;
+      border: 1px solid #e2e8f0;
+      padding: 20px;
+      border-radius: 8px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.9rem;
+      line-height: 1.8;
+      margin: 15px 0;
+    }
+    .highlight {
+      background: #fff3cd;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: bold;
+      color: #856404;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 28px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      text-decoration: none;
+      border-radius: 25px;
+      font-weight: 600;
+      transition: transform 0.2s;
+      margin: 10px 5px;
+      text-align: center;
+    }
+    .btn:hover {
+      transform: scale(1.05);
+    }
+    .tips-box {
+      background: #e1f5fe;
+      border: 1px solid #03a9f4;
+      padding: 15px;
+      border-radius: 8px;
+      margin: 20px 0;
+    }
+    .tips-box::before {
+      content: "💡 ";
+      font-size: 1.3rem;
+    }
+    ul {
+      margin: 15px 0;
+      padding-left: 30px;
+      line-height: 1.8;
+    }
+    .video-box {
+      background: #f0f0f0;
+      padding: 20px;
+      border-radius: 8px;
+      margin: 20px 0;
+      text-align: center;
+    }
+    .emoji-large {
+      font-size: 4rem;
+      margin: 20px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1><span>🎵</span> Setup Musik Birthday Project</h1>
+    </div>
+
+    <!-- Status Warning -->
+    <div class="status-box error">
+      <div class="status-icon">⚠️</div>
+      <h2 style="color: #d32f2f; margin-bottom: 10px;">File Musik Belum Ada</h2>
+      <p style="font-size: 1.1rem;">Website tetap bisa digunakan, tapi untuk pengalaman terbaik, tambahkan file musik!</p>
+    </div>
+
+    <!-- Quick Instructions -->
+    <div style="text-align: center; margin: 30px 0;">
+      <div class="emoji-large">📂</div>
+      <h2 style="color: #764ba2; margin-bottom: 20px;">Lokasi File yang Benar</h2>
+      <div class="file-path">
+d:\birthday_project\song.mp3
+                    ↑
+        (sejajar dengan index.html)
+      </div>
+    </div>
+
+    <!-- Folder Structure -->
+    <h3 style="color: #764ba2; margin: 30px 0 15px;">📁 Struktur Folder yang Benar:</h3>
+    <div class="folder-tree">
+birthday_project/
+├── <span style="color:#4caf50; font-weight:bold;">song.mp3</span>          ← <span style="background:#ffeb3b; padding:2px 6px;">FILE MUSIK DI SINI!</span>
+├── index.html
+├── css/
+│   └── style.css
+├── js/
+│   ├── music.js
+│   ├── app.js
+│   └── ...
+└── assets/
+    └── gallery/
+    </div>
+
+    <!-- Steps -->
+    <h2 style="color: #764ba2; margin: 40px 0 20px;">🎯 Langkah-Langkah Setup:</h2>
+
+    <div class="step-box">
+      <span class="step-number">1</span>
+      <strong style="font-size: 1.1rem;">Siapkan File Musik MP3</strong>
+      <p style="margin-top: 10px;">Pilih lagu birthday favorit kamu!</p>
+      <ul style="margin-top: 10px; font-size: 0.95rem;">
+        <li>Format: <span class="highlight">MP3</span></li>
+        <li>Ukuran: 5-10 MB (ideal)</li>
+        <li>Bitrate: 192 kbps</li>
+        <li>Durasi: 3-5 menit</li>
+      </ul>
+    </div>
+
+    <div class="step-box">
+      <span class="step-number">2</span>
+      <strong style="font-size: 1.1rem;">Rename File</strong>
+      <p style="margin-top: 10px;">Nama file HARUS:</p>
+      <div class="file-path" style="text-align: center; font-size: 1.2rem;">
+song.mp3
+      </div>
+      <p style="color: #d32f2f; font-weight: 600; margin-top: 10px;">⚠️ Huruf kecil semua, tidak ada spasi!</p>
+    </div>
+
+    <div class="step-box">
+      <span class="step-number">3</span>
+      <strong style="font-size: 1.1rem;">Taruh di Folder Root</strong>
+      <p style="margin-top: 10px;">Copy file <code style="background:#eee;padding:2px 6px;">song.mp3</code> ke:</p>
+      <div class="file-path">
+d:\birthday_project\song.mp3
+      </div>
+      <p style="margin-top: 10px; font-weight: 600;">File harus sejajar dengan <code style="background:#eee;padding:2px 6px;">index.html</code></p>
+    </div>
+
+    <div class="step-box">
+      <span class="step-number">4</span>
+      <strong style="font-size: 1.1rem;">Refresh Browser</strong>
+      <p style="margin-top: 10px;">Setelah file ditaruh, refresh halaman:</p>
+      <ul style="margin-top: 10px;">
+        <li>Windows: <kbd style="background:#333;color:#fff;padding:3px 8px;border-radius:4px;">Ctrl + F5</kbd></li>
+        <li>Mac: <kbd style="background:#333;color:#fff;padding:3px 8px;border-radius:4px;">Cmd + Shift + R</kbd></li>
+      </ul>
+    </div>
+
+    <div class="step-box">
+      <span class="step-number">5</span>
+      <strong style="font-size: 1.1rem;">Test Musik</strong>
+      <p style="margin-top: 10px;">Klik tombol <span style="font-size:1.5rem;">🎵</span> di pojok kanan bawah website</p>
+      <p style="margin-top: 10px; color: #4caf50; font-weight: 600;">✅ Musik akan mulai play!</p>
+    </div>
+
+    <!-- Tips -->
+    <div class="tips-box">
+      <strong>Tips Rekomendasi Lagu Birthday:</strong>
+      <ul style="margin-top: 10px;">
+        <li><strong>Romantic:</strong> "Perfect" - Ed Sheeran, "All of Me" - John Legend</li>
+        <li><strong>Upbeat:</strong> "Birthday" - Katy Perry, Happy Birthday Traditional</li>
+        <li><strong>Classic:</strong> "Shape of My Heart" - Backstreet Boys</li>
+      </ul>
+    </div>
+
+    <!-- Convert Tools -->
+    <h3 style="color: #764ba2; margin: 30px 0 15px;">🔧 Tools untuk Convert ke MP3:</h3>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin: 20px 0;">
+      <div style="background: #f5f5f5; padding: 15px; border-radius: 8px; text-align: center;">
+        <h4 style="color: #764ba2; margin-bottom: 8px;">Online</h4>
+        <p style="font-size: 0.9rem; color: #666;">CloudConvert.com<br>Online-Convert.com<br>FreeConvert.com</p>
+      </div>
+      <div style="background: #f5f5f5; padding: 15px; border-radius: 8px; text-align: center;">
+        <h4 style="color: #764ba2; margin-bottom: 8px;">Desktop</h4>
+        <p style="font-size: 0.9rem; color: #666;">Audacity (Free)<br>iTunes<br>VLC Media Player</p>
+      </div>
+    </div>
+
+    <!-- Success Checklist -->
+    <div class="status-box" style="background: #f0f0f0; border-color: #999; margin-top: 40px;">
+      <h3 style="color: #764ba2; margin-bottom: 15px;">✅ Checklist:</h3>
+      <ul style="list-style: none; padding: 0; text-align: left; max-width: 400px; margin: 0 auto;">
+        <li style="padding: 8px 0;">☐ File musik sudah disiapkan</li>
+        <li style="padding: 8px 0;">☐ Format sudah MP3</li>
+        <li style="padding: 8px 0;">☐ File di-rename jadi "song.mp3"</li>
+        <li style="padding: 8px 0;">☐ File ditaruh di root folder</li>
+        <li style="padding: 8px 0;">☐ Browser di-refresh (Ctrl+F5)</li>
+        <li style="padding: 8px 0;">☐ Tombol 🎵 di-klik untuk test</li>
+        <li style="padding: 8px 0;">☐ Musik berhasil play! 🎉</li>
+      </ul>
+    </div>
+
+    <!-- Action Buttons -->
+    <div style="text-align: center; margin: 40px 0 20px;">
+      <a href="index.html" class="btn">← Kembali ke Website</a>
+      <a href="MUSIC_GUIDE.md" class="btn" style="background: linear-gradient(135deg, #4caf50, #45a049);">📖 Baca Panduan Lengkap</a>
+    </div>
+
+    <!-- Footer Note -->
+    <div style="text-align: center; margin-top: 40px; padding-top: 30px; border-top: 2px solid #e2e8f0;">
+      <p style="color: #999; font-size: 0.95rem;">
+        ⚠️ Website tetap bisa digunakan tanpa musik!<br>
+        Musik hanya optional untuk pengalaman yang lebih spesial. 💖
+      </p>
+    </div>
+  </div>
+</body>
+</html>
